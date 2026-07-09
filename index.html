@@ -90,14 +90,6 @@
     transition:border-color 0.2s ease, color 0.2s ease; display:inline-flex; align-items:center; gap:8px;
   }
   .btn-ghost:hover { border-color:#4DB8B0; color:#E8EDF2; }
-  .btn-whatsapp {
-    background:transparent; color:#8A92A3; font-family:'JetBrains Mono',monospace;
-    font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-    padding:13px 28px; border-radius:6px; border:1px solid #2A3040; cursor:pointer;
-    transition:border-color 0.2s ease, color 0.2s ease;
-    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
-  }
-  .btn-whatsapp:hover { border-color:#3A4A5C; color:#E8EDF2; }
   .section-label {
     font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600;
     letter-spacing:0.12em; text-transform:uppercase; color:#8A92A3; margin-bottom:12px;
@@ -320,48 +312,47 @@
       <div style="text-align:center;margin-bottom:48px;">
         <div class="section-label">Contato</div>
         <h2 style="font-family:'Syne',sans-serif;font-size:40px;font-weight:700;color:#E8EDF2;margin:0 0 12px;">Pronto para ver na prática?</h2>
-        <p style="font-size:16px;color:#8A92A3;margin:0;">Preencha o formulário ou fale direto pelo WhatsApp.</p>
+        <p style="font-size:16px;color:#8A92A3;margin:0;">Preencha o formulário e entraremos em contato.</p>
       </div>
-      <div style="background:#161C26;border:1px solid #2A3040;border-radius:10px;padding:40px;">
+      <form id="contato-form" action="https://formspree.io/f/xgojjyjd" method="POST" style="background:#161C26;border:1px solid #2A3040;border-radius:10px;padding:40px;">
+        <input type="hidden" name="_next" value="https://bcorelabs.com.br/?sent=1#contato">
         <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
           <div>
             <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8A92A3;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:8px;">Nome</label>
-            <input class="form-input" type="text" placeholder="Seu nome" id="f-nome">
+            <input class="form-input" type="text" placeholder="Seu nome" name="nome" required>
           </div>
           <div>
             <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8A92A3;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:8px;">Empresa</label>
-            <input class="form-input" type="text" placeholder="Nome da rede" id="f-empresa">
+            <input class="form-input" type="text" placeholder="Nome da rede" name="empresa" required>
           </div>
         </div>
         <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
           <div>
             <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8A92A3;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:8px;">Cargo</label>
-            <input class="form-input" type="text" placeholder="Seu cargo">
+            <input class="form-input" type="text" placeholder="Seu cargo" name="cargo">
           </div>
           <div>
             <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8A92A3;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:8px;">E-mail</label>
-            <input class="form-input" type="email" placeholder="email@empresa.com">
+            <input class="form-input" type="email" placeholder="email@empresa.com" name="email" required>
           </div>
         </div>
         <div style="margin-bottom:28px;">
           <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8A92A3;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:8px;">Produto de interesse</label>
-          <select class="form-input" id="f-produto" style="cursor:pointer;">
+          <select class="form-input" name="produto" style="cursor:pointer;">
             <option value="">Selecione um produto</option>
             <option value="B-Core NF">B-Core NF — Automação de NFs</option>
             <option value="B-Core Fiscal">B-Core Fiscal — Créditos fiscais</option>
             <option value="B-Core Stock">B-Core Stock — Ruptura de gôndola</option>
           </select>
         </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button class="btn-primary" id="btn-submit" style="flex:1;justify-content:center;">
-            Solicitar contato
-            <span class="material-symbols-outlined" style="font-size:16px;">send</span>
-          </button>
-          <a class="btn-whatsapp" href="https://wa.me/5519993426974" target="_blank" style="flex:1;justify-content:center;">
-            <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
-            Falar no WhatsApp
-          </a>
-        </div>
+        <button class="btn-primary" type="submit" style="width:100%;justify-content:center;">
+          Solicitar contato
+          <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+        </button>
+      </form>
+      <div id="contato-sucesso" style="display:none;background:#161C26;border:1px solid #2E8B84;border-radius:10px;padding:40px;text-align:center;">
+        <span class="material-symbols-outlined" style="font-size:40px;color:#4DB8B0;">check_circle</span>
+        <p style="font-family:'DM Sans',sans-serif;font-size:16px;color:#E8EDF2;margin:16px 0 0;">Recebemos sua mensagem. Entraremos em contato em breve.</p>
       </div>
     </div>
   </div>
@@ -410,14 +401,11 @@ mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => 
   navToggleIcon.textContent = 'menu';
 }));
 
-document.getElementById('btn-submit').addEventListener('click', function() {
-  const nome    = document.getElementById('f-nome').value;
-  const empresa = document.getElementById('f-empresa').value;
-  const produto = document.getElementById('f-produto').value;
-  if (!nome || !empresa) { alert('Preencha nome e empresa para continuar.'); return; }
-  const msg = encodeURIComponent(`Olá! Me chamo ${nome} da empresa ${empresa} e tenho interesse no ${produto || 'B-Core Labs'}. Gostaria de agendar uma conversa.`);
-  window.open(`https://wa.me/5519993426974?text=${msg}`, '_blank');
-});
+if (new URLSearchParams(location.search).get('sent') === '1') {
+  document.getElementById('contato-form').style.display = 'none';
+  document.getElementById('contato-sucesso').style.display = 'block';
+  history.replaceState(null, '', location.pathname + '#contato');
+}
 </script>
 </body>
 </html>

@@ -75,8 +75,9 @@ Fontes: `Syne` (headlines), `DM Sans` (body), `JetBrains Mono` (terminal/dados).
 
 ### Formulário de contato
 - Campos: nome, empresa, cargo, email, produto de interesse (select)
-- Submit → redireciona WhatsApp (link `https://wa.me/5519XXXXXXXXX`) ou Formspree
-- Botão secundário separado para WhatsApp direto
+- Submit → **Formspree** (`https://formspree.io/f/xgojjyjd`), método POST nativo do form
+- `_next` aponta pra `https://bcorelabs.com.br/?sent=1#contato`; JS detecta `?sent=1` no load, troca o form por uma mensagem de sucesso e limpa a URL via `history.replaceState`
+- **Sem botão de WhatsApp** — removido em v1.4, único canal é o formulário
 
 ## O que NÃO fazer
 
@@ -87,6 +88,7 @@ Fontes: `Syne` (headlines), `DM Sans` (body), `JetBrains Mono` (terminal/dados).
 - Não usar Inter, Roboto ou Arial
 - Não usar sombras pesadas (`box-shadow` apenas em focus rings)
 - Não inventar copy — usar fixture da SPEC
+- **Não deixar nenhuma referência a `wa.me` ou número de WhatsApp pessoal no site** — removido deliberadamente em v1.4
 
 ## Checklist antes de entregar
 
@@ -95,4 +97,6 @@ Fontes: `Syne` (headlines), `DM Sans` (body), `JetBrains Mono` (terminal/dados).
 - [ ] Testou em 1280px (desktop)
 - [ ] Todos os links/anchors funcionam
 - [ ] Sem `console.error` no browser
+- [ ] Formulário testado ponta-a-ponta contra o endpoint real do Formspree
+- [ ] Nenhuma referência a WhatsApp/`wa.me`/`5519` restante no `index.html`
 
